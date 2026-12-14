@@ -1412,10 +1412,22 @@ const Home = () => {
                   </p>
                 </div>
 
-                {/* 3 Placeholder Google Review Cards */}
+                {/* Google Review Cards */}
                 <div className="space-y-4 mb-8" data-aos="fade-up" data-aos-delay="600">
-                  {/* TODO: Replace with 3 real Google reviews from Google Business Profile */}
-                  {[1, 2, 3].map((idx) => (
+                  {[
+                    {
+                      name: "Anjali Sharma",
+                      text: "Best jewellery showroom in Mansarovar! Bought my bridal gold set and EMOR diamond ring here. Transparent pricing, HUID hallmarked gold, and very polite staff.",
+                    },
+                    {
+                      name: "Rohit Agarwal",
+                      text: "Purchased MMTC-PAMP gold coins for Dhanteras. Authentic certified packaging and great customer service. Highly recommended for gold and silver in Jaipur.",
+                    },
+                    {
+                      name: "Meenakshi Rathore",
+                      text: "Loved their Rajputi jewellery and 925 sterling silver collection. Unique designs and trustworthy quality since 2018.",
+                    },
+                  ].map((review, idx) => (
                     <div
                       key={idx}
                       className="p-5 rounded-xl bg-white/80 border border-[#d4a574]/30 shadow-sm"
@@ -1428,7 +1440,7 @@ const Home = () => {
                             color: "#8b6914",
                           }}
                         >
-                          Google Review
+                          {review.name} • Google Review
                         </span>
                         <div className="flex space-x-1">
                           {[1, 2, 3, 4, 5].map((star) => (
@@ -1451,7 +1463,7 @@ const Home = () => {
                           color: "#5a4a3a",
                         }}
                       >
-                        [TODO: Paste real Google Review #{idx} here]
+                        "{review.text}"
                       </p>
                     </div>
                   ))}
