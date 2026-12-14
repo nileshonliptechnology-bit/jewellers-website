@@ -1547,9 +1547,8 @@ const Home = () => {
                   +91 9251454677
                 </a>
               </p>
-              {/* TODO: Add correct timings and weekly off, if any */}
               <p>
-                <strong>Timings:</strong> [TODO: correct timings + weekly off, if any]
+                <strong>Timings:</strong> 10:00 AM - 8:00 PM, 7 Days open
               </p>
             </div>
             <a
