@@ -36,39 +36,38 @@ function Header() {
     position: 'relative',
   })
 
-  const activeUnderline = (isActive) => 
+  const activeUnderline = (isActive) =>
     isActive ? `after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-${colors.secondary} after:transition-all after:duration-300` : ''
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 py-4 px-6 transition-all duration-300 ${
-        isScrolled ? 'bg-white shadow-lg py-3' : 'bg-transparent'
-      }`}
-      style={{ 
+      className={`fixed top-0 left-0 right-0 z-50 py-4 px-6 transition-all duration-300 ${isScrolled ? 'bg-white shadow-lg py-3' : 'bg-transparent'
+        }`}
+      style={{
         backgroundColor: isScrolled ? 'white' : colors.primary,
       }}
     >
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Logo / Brand */}
-        <Link 
-          to="/" 
+        <Link
+          to="/"
           onClick={handleNavClick}
           className="flex items-center space-x-3 group"
         >
           <img
             src={Logo}
             alt="TC Jewellers Logo"
-            className="h-14 w-auto transition-transform duration-300 group-hover:scale-105"
+            className="h-10 md:h-14 w-auto transition-transform duration-300 group-hover:scale-105"
           />
           {!isScrolled && (
-            <span 
+            <span
               className="hidden md:block text-xl font-light tracking-widest"
               style={{
                 fontFamily: "'Cormorant Garamond', serif",
                 color: colors.text,
               }}
             >
-             
+
             </span>
           )}
         </Link>
@@ -78,7 +77,7 @@ function Header() {
           <NavLink
             to="/"
             onClick={handleNavClick}
-            className={({ isActive }) => 
+            className={({ isActive }) =>
               `hover:text-secondary transition-all duration-300 ${activeUnderline(isActive)}`
             }
             style={({ isActive }) => navLinkStyle(isActive)}
@@ -89,7 +88,7 @@ function Header() {
           <NavLink
             to="/export"
             onClick={handleNavClick}
-            className={({ isActive }) => 
+            className={({ isActive }) =>
               `hover:text-secondary transition-all duration-300 ${activeUnderline(isActive)}`
             }
             style={({ isActive }) => navLinkStyle(isActive)}
@@ -98,14 +97,14 @@ function Header() {
           </NavLink>
 
           {/* Collection Dropdown */}
-          <div 
+          <div
             className="relative"
             onMouseEnter={() => setShowCollection(true)}
             onMouseLeave={() => setShowCollection(false)}
           >
             <button
-              style={{ 
-                color: colors.text, 
+              style={{
+                color: colors.text,
                 fontWeight: 500,
                 fontFamily: "'Cormorant Garamond', serif",
                 fontSize: '18px',
@@ -117,14 +116,13 @@ function Header() {
                 ▾
               </span>
             </button>
-            
+
             {/* Dropdown Menu */}
             <div
-              className={`absolute top-full left-0 mt-2 py-3 w-56 bg-white shadow-2xl rounded-lg border border-gray-100 transition-all duration-300 ${
-                showCollection 
-                  ? 'opacity-100 visible translate-y-0' 
-                  : 'opacity-0 invisible -translate-y-2'
-              }`}
+              className={`absolute top-full left-0 mt-2 py-3 w-56 bg-white shadow-2xl rounded-lg border border-gray-100 transition-all duration-300 ${showCollection
+                ? 'opacity-100 visible translate-y-0'
+                : 'opacity-0 invisible -translate-y-2'
+                }`}
               style={{ zIndex: 1000 }}
             >
               {[
@@ -139,7 +137,7 @@ function Header() {
                   to={item.path}
                   onClick={handleNavClick}
                   className="block px-6 py-3 hover:bg-gray-50 transition-all duration-200 group"
-                  style={{ 
+                  style={{
                     fontFamily: "'Cormorant Garamond', serif",
                     fontSize: '16px',
                     color: colors.text,
@@ -156,7 +154,7 @@ function Header() {
           <NavLink
             to="/gold-scheme"
             onClick={handleNavClick}
-            className={({ isActive }) => 
+            className={({ isActive }) =>
               `hover:text-secondary transition-all duration-300 ${activeUnderline(isActive)}`
             }
             style={({ isActive }) => navLinkStyle(isActive)}
@@ -167,7 +165,7 @@ function Header() {
           <NavLink
             to="/about"
             onClick={handleNavClick}
-            className={({ isActive }) => 
+            className={({ isActive }) =>
               `hover:text-secondary transition-all duration-300 ${activeUnderline(isActive)}`
             }
             style={({ isActive }) => navLinkStyle(isActive)}
@@ -178,7 +176,7 @@ function Header() {
           <NavLink
             to="/contact"
             onClick={handleNavClick}
-            className={({ isActive }) => 
+            className={({ isActive }) =>
               `hover:text-secondary transition-all duration-300 ${activeUnderline(isActive)}`
             }
             style={({ isActive }) => navLinkStyle(isActive)}
@@ -203,17 +201,16 @@ function Header() {
 
       {/* Mobile Navigation Menu */}
       <div
-        className={`lg:hidden absolute top-full left-0 right-0 bg-white shadow-2xl border-t border-gray-100 transition-all duration-300 ${
-          isMobileMenuOpen
-            ? 'opacity-100 visible translate-y-0'
-            : 'opacity-0 invisible -translate-y-4'
-        }`}
+        className={`lg:hidden absolute top-full left-0 right-0 bg-white shadow-2xl border-t border-gray-100 transition-all duration-300 ${isMobileMenuOpen
+          ? 'opacity-100 visible translate-y-0'
+          : 'opacity-0 invisible -translate-y-4'
+          }`}
       >
         <nav className="py-6 px-6 space-y-4">
           <MobileNavLink to="/" onClick={() => setIsMobileMenuOpen(false)}>
             Home
           </MobileNavLink>
-          
+
           <MobileNavLink to="/export" onClick={() => setIsMobileMenuOpen(false)}>
             Export
           </MobileNavLink>
@@ -223,7 +220,7 @@ function Header() {
             <button
               onClick={() => setShowCollection(!showCollection)}
               className="flex items-center justify-between w-full py-3 text-left"
-              style={{ 
+              style={{
                 fontFamily: "'Cormorant Garamond', serif",
                 fontSize: '18px',
                 color: colors.text,
@@ -234,7 +231,7 @@ function Header() {
                 ▾
               </span>
             </button>
-            
+
             {showCollection && (
               <div className="ml-4 space-y-2 border-l-2 border-gray-200 pl-4">
                 {[
@@ -248,7 +245,7 @@ function Header() {
                     key={item.path}
                     to={item.path}
                     className="block py-2 hover:pl-2 transition-all duration-200"
-                    style={{ 
+                    style={{
                       fontFamily: "'Cormorant Garamond', serif",
                       fontSize: '16px',
                       color: colors.text,
@@ -291,10 +288,9 @@ const MobileNavLink = ({ to, children, onClick }) => (
       if (onClick) onClick(e);
     }}
     className={({ isActive }) =>
-      `block py-3 px-4 rounded-lg transition-all duration-200 ${
-        isActive 
-          ? 'bg-gray-50 font-semibold' 
-          : 'hover:bg-gray-50'
+      `block py-3 px-4 rounded-lg transition-all duration-200 ${isActive
+        ? 'bg-gray-50 font-semibold'
+        : 'hover:bg-gray-50'
       }`
     }
     style={({ isActive }) => ({

@@ -956,6 +956,8 @@ const Home = () => {
               <img
                 src={collection2_img}
                 alt="MMTC-PAMP gold and silver coins at TC Jewellers, Mansarovar, Jaipur"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-72 sm:h-80 object-cover"
               />
             </div>
@@ -1276,6 +1278,8 @@ const Home = () => {
                       <img
                         src={bg_img}
                         alt="TC Jewellers Showroom in Mansarovar, Jaipur"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover"
                       />
                     </div>
